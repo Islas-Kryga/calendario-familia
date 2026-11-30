@@ -129,7 +129,7 @@ section.pool > p{color:#eaf8ef;margin-bottom:12px;font-size:1rem}
 .panel{position:fixed;z-index:147;left:50%;top:50%;width:min(680px,95vw);max-height:90vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:24px;padding:22px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .6s var(--ease),opacity .5s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .panel.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
 .panel .close{position:absolute;top:12px;right:12px;background:#f1e4cf;border:0;color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px}
-.panel .date{color:var(--red);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.panel .date{color:var(--red);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding-right:48px;line-height:1.5}
 .panel h2{font-size:31px;margin:4px 0 12px}
 .item{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;border-left:5px solid var(--gold);animation:slide .6s var(--ease) both;box-shadow:0 2px 0 #efe2cc}
 .item.fiesta{border-left-color:var(--red)}.item.propuesta{border-left-color:var(--green)}
@@ -225,6 +225,7 @@ details.more{margin:8px 0}details.more>summary{cursor:pointer;font-weight:700;co
 .sfxbtn{position:absolute;right:10px;bottom:10px;z-index:6;width:40px;height:40px;border-radius:50%;border:0;background:rgba(20,10,14,.62);color:#fff;font-size:19px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 3px 10px rgba(0,0,0,.3)}.sfxbtn.off{opacity:.75}
 .lbl{font-weight:700;font-size:14px;margin:8px 0 4px}.whochips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.wchip input{display:none}.wchip span{display:inline-block;padding:6px 12px;border-radius:999px;border:2px solid var(--c);color:var(--c);font-weight:700;font-size:14px;cursor:pointer;background:#fff}.wchip input:checked+span{background:var(--c);color:#fff}
 .who{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.who span{padding:3px 10px;border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:700}.plink{display:inline-block;margin:4px 0 8px;font-weight:700;color:#8e1d2b}
+html,body{overflow-x:clip;max-width:100%}#garland{overflow:hidden;max-width:100vw}
 .nametag{position:absolute;transform:translate(-50%,0);background:rgba(255,250,240,.92);color:#2b1b14;font:700 clamp(9.5px,2.6vw,11.5px) Inter,sans-serif;padding:2px clamp(5px,1.4vw,8px);border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
 .z2svg [data-tap]{cursor:pointer}
 @keyframes z2popup{0%{opacity:0;transform:translateY(6px) scale(.5)}20%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-46px) scale(1)}}.z2-popup{animation:z2popup 1.5s ease-out forwards;transform-box:fill-box;transform-origin:center}
@@ -996,6 +997,37 @@ const PROPS={
 
 /* respaldo 2D si el 3D no está disponible */
 function placeBubble(el,x,y,box){const W=box.clientWidth,w=el.offsetWidth,m=8;const cx=Math.min(Math.max(x,w/2+m),W-w/2-m);el.style.left=cx+"px";el.style.top=Math.max(el.offsetHeight+m,y)+"px";el.style.setProperty("--tail",Math.max(-w/2+14,Math.min(w/2-14,x-cx))+"px");}
+
+/* ---------- post-proceso tipo cine: bloom suave, tono ACES, gradación cálida, viñeta y grano ---------- */
+function makePost(renderer){
+  const isGL2=renderer.capabilities.isWebGL2;const type=isGL2?TH.HalfFloatType:TH.UnsignedByteType;
+  const mk=(w,h,ms)=>{const t=new TH.WebGLRenderTarget(Math.max(1,w),Math.max(1,h),{type,depthBuffer:!!ms,samples:ms&&isGL2?4:0});t.texture.minFilter=t.texture.magFilter=TH.LinearFilter;return t;};
+  let rtS=mk(2,2,true),rtB=mk(2,2),rtA=mk(2,2),rtC=mk(2,2);
+  const cam=new TH.OrthographicCamera(-1,1,1,-1,0,1),geo=new TH.PlaneGeometry(2,2);
+  const V="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}";
+  const bright=new TH.ShaderMaterial({uniforms:{t:{value:null},th:{value:.82}},vertexShader:V,fragmentShader:"uniform sampler2D t;uniform float th;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;float l=dot(c,vec3(.2126,.7152,.0722));gl_FragColor=vec4(c*smoothstep(th,th+.5,l),1.);}",depthTest:false,depthWrite:false});
+  const blur=new TH.ShaderMaterial({uniforms:{t:{value:null},d:{value:new TH.Vector2()}},vertexShader:V,fragmentShader:"uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316;c+=(texture2D(t,vUv+d*3.23).rgb+texture2D(t,vUv-d*3.23).rgb)*.07;gl_FragColor=vec4(c,1.);}",depthTest:false,depthWrite:false});
+  const comp=new TH.ShaderMaterial({uniforms:{s:{value:null},b:{value:null},k:{value:.55},ex:{value:1.05},tm:{value:0}},vertexShader:V,depthTest:false,depthWrite:false,
+    fragmentShader:`uniform sampler2D s,b;uniform float k,ex,tm;varying vec2 vUv;
+      vec3 aces(vec3 x){x*=ex/.6;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+      float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+      void main(){vec3 c=texture2D(s,vUv).rgb+texture2D(b,vUv).rgb*k;c=aces(c);
+        c=mix(c,c*vec3(1.05,1.,.92),.55);c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.08);
+        float v=smoothstep(.95,.35,length(vUv-.5));c*=mix(.72,1.,v);
+        c=pow(c,vec3(1./2.2));c+=(h(vUv*vec2(1733.,977.)+tm)-.5)*.022;gl_FragColor=vec4(c,1.);}`});
+  const quad=new TH.Mesh(geo,bright),sc=new TH.Scene();sc.add(quad);
+  const pass=(m,tgt)=>{quad.material=m;renderer.setRenderTarget(tgt);renderer.render(sc,cam);};
+  let W=2,H=2;
+  return {setSize(w,h){const pr=renderer.getPixelRatio();W=Math.round(w*pr);H=Math.round(h*pr);rtS.setSize(W,H);rtB.setSize(W>>1,H>>1);rtA.setSize(W>>2,H>>2);rtC.setSize(W>>2,H>>2);},
+    render(scene,camera,t){const tmOld=renderer.toneMapping;renderer.toneMapping=TH.NoToneMapping;renderer.setRenderTarget(rtS);renderer.render(scene,camera);
+      bright.uniforms.t.value=rtS.texture;pass(bright,rtB);
+      const qx=1/(W>>2),qy=1/(H>>2);blur.uniforms.t.value=rtB.texture;blur.uniforms.d.value.set(qx,0);pass(blur,rtA);
+      blur.uniforms.t.value=rtA.texture;blur.uniforms.d.value.set(0,qy);pass(blur,rtC);
+      blur.uniforms.t.value=rtC.texture;blur.uniforms.d.value.set(qx*2,0);pass(blur,rtA);
+      blur.uniforms.t.value=rtA.texture;blur.uniforms.d.value.set(0,qy*2);pass(blur,rtC);
+      comp.uniforms.s.value=rtS.texture;comp.uniforms.b.value=rtC.texture;comp.uniforms.tm.value=t%10;pass(comp,null);renderer.toneMapping=tmOld;},
+    dispose(){[rtS,rtB,rtA,rtC].forEach(r=>r.dispose());[bright,blur,comp].forEach(m=>m.dispose());geo.dispose();}};
+}
 function fallback2D(container,opts={}){return createStage2D(container,opts.scene||"generic",{...opts,param:opts.param||opts.fb});}
 
 const STAGES=new Set();
@@ -1008,6 +1040,7 @@ function createStage(container,build,opts={}){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,opts.lowres?1.25:1.75));
   renderer.outputEncoding=TH.sRGBEncoding;renderer.toneMapping=TH.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=TH.PCFSoftShadowMap;
+  const perf={n:0,s:0};let post=null;if(!opts.noPost){try{post=makePost(renderer);}catch(err){post=null;}}
   container.prepend(renderer.domElement);
   const capbox=document.createElement("div");capbox.className="capbox";const capt=document.createElement("div");capt.className="capt";capbox.appendChild(capt);
   const fadeov=document.createElement("div");fadeov.className="fadeov";const flashov=document.createElement("div");flashov.className="flashov";
@@ -1057,21 +1090,22 @@ function createStage(container,build,opts={}){
     if(a===b||b[3]==="cut"&&time<b[0]){return {p:a[1],l:a[2]};}if(b[3]==="cut")return {p:a[1],l:a[2]};const u=ease(clamp((time-a[0])/Math.max(.001,b[0]-a[0]),0,1));return {p:a[1].map((v,j)=>lerp(v,b[1][j],u)),l:a[2].map((v,j)=>lerp(v,b[2][j],u))};}
   let camK=1;
   function resize(){const w=container.clientWidth||600,h=container.clientHeight||340;renderer.setSize(w,h,false);camera.aspect=w/h;const base=(opts.fov||34),ref=(opts.refAspect||1.9),asp=w/h;const need=asp>=ref?Math.tan(base*Math.PI/360):Math.tan(base*Math.PI/360)*ref/asp;const capT=Math.tan(58*Math.PI/360);
-    camera.fov=Math.min(58,2*Math.atan(need)*180/Math.PI);camK=need>capT?need/capT:1;camera.updateProjectionMatrix();}
+    camera.fov=Math.min(58,2*Math.atan(need)*180/Math.PI);camK=need>capT?need/capT:1;camera.updateProjectionMatrix();if(post)post.setSize(w,h);}
   const ro=new ResizeObserver(()=>resize());ro.observe(container);
   let mx=0,my=0,tmx=0,tmy=0;container.addEventListener("pointermove",e=>{const r=container.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5;});container.addEventListener("pointerleave",()=>{tmx=0;tmy=0;});
   function frame(now){if(!alive)return;raf=requestAnimationFrame(frame);if(!running)return;const dt=Math.min(.1,(now-clock)/1000);clock=now;t+=dt;
     for(const e of events){if(!e.done&&t>=e.time){e.done=true;try{e.fn(S)}catch(err){console.warn(err)}}}
     ticks.forEach(fn=>fn(t,dt));people.forEach(p=>p.update(t,dt));
     mx+=(tmx-mx)*Math.min(1,dt*4);my+=(tmy-my)*Math.min(1,dt*4);const c=camAt(t);const px=c.l[0]+(c.p[0]-c.l[0])*camK,py=c.l[1]+(c.p[1]-c.l[1])*camK,pz=c.l[2]+(c.p[2]-c.l[2])*camK;camera.position.set(px+mx*.8+Math.sin(t*.3)*.04,py-my*.35+Math.sin(t*.23)*.03,pz);camera.lookAt(c.l[0],c.l[1],c.l[2]);
-    renderer.render(scene,camera);updBubs();if(!opts.noTags)updTags();}
+    if(post){perf.n++;perf.s+=dt;if(perf.n>=90){if(perf.s/perf.n>.045){post.dispose();post=null;}perf.n=0;perf.s=0;}}
+    if(post){try{post.render(scene,camera,t);}catch(err){console.warn("post off",err);post=null;renderer.setRenderTarget(null);}}if(!post)renderer.render(scene,camera);updBubs();if(!opts.noTags)updTags();}
   try{setup();}catch(err){console.warn("Escena 3D falló",err);try{renderer.dispose();renderer.domElement.remove();capbox.remove();fadeov.remove();flashov.remove();}catch(e){}return fallback2D(container,opts);}
   raf=requestAnimationFrame(frame);window.__mode="3D";
   if(bus&&!opts.noDuck)music.duck(true);
   const api={S:()=>S,camera:()=>camera,scene:()=>scene,renderer,people:()=>people,
     restart(){bubs.forEach(b=>b.el.remove());bubs.length=0;clearTags();disposeScene();setup();},
     pause(v){running=!v;clock=performance.now();},
-    dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();disposeScene();renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss();renderer.domElement.remove();clearTags();bubs.forEach(b=>b.el.remove());capbox.remove();fadeov.remove();flashov.remove();if(bus){try{bus.disconnect()}catch(e){}}STAGES.delete(api);if(!opts.noDuck&&![...STAGES].some(s=>s.ducks))music.duck(false);},
+    dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();disposeScene();if(post)post.dispose();renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss();renderer.domElement.remove();clearTags();bubs.forEach(b=>b.el.remove());capbox.remove();fadeov.remove();flashov.remove();if(bus){try{bus.disconnect()}catch(e){}}STAGES.delete(api);if(!opts.noDuck&&![...STAGES].some(s=>s.ducks))music.duck(false);},
     ducks:!!bus&&!opts.noDuck};
   function disposeScene(){if(!scene)return;scene.traverse(o=>{if(o.geometry&&!Object.values(GEOS).includes(o.geometry))o.geometry.dispose();});if(bus){try{bus.disconnect()}catch(e){}try{const c=ctxA();bus=c.createGain();bus.connect(c.destination);if(S)S.bus=bus;}catch(e){}}}
   STAGES.add(api);
@@ -2311,7 +2345,7 @@ async function pullCloud(){try{const ctl=new AbortController();setTimeout(()=>ct
     if(Object.keys(LOCAL.days).length&&store.get("cal_pin",""))pushPending();}catch(e){/* sin nube (por ejemplo dentro de claude.ai): se guarda en este dispositivo */}}
 function askPin(wrong){return new Promise(res=>{const o=document.createElement("div");o.className="pinov";o.innerHTML=`<div class="pinbox"><b>🔐 ${T("pinTitle")}</b><p>${wrong?`<span class="bad">${T("pinWrong")}</span>`:T("pinWhy")}</p><input type="password" inputmode="text" autocomplete="off" maxlength="40"><div class="btns"><button class="abtn g" data-ok>${T("save")}</button><button class="abtn l" data-no>${T("cancel")}</button></div></div>`;document.body.appendChild(o);
   const inp=o.querySelector("input");setTimeout(()=>inp.focus(),50);const done=v=>{o.remove();res(v);};o.querySelector("[data-ok]").onclick=()=>done(inp.value.trim()||null);o.querySelector("[data-no]").onclick=()=>done(null);inp.onkeydown=e=>{if(e.key==="Enter")done(inp.value.trim()||null);if(e.key==="Escape")done(null);};});}
-async function withPin(fn){let pin=store.get("cal_pin","");let wrong=false;if(!pin&&Date.now()<(CLOUD.skipUntil||0))return false;for(let i=0;i<3;i++){if(!pin){pin=await askPin(wrong);if(!pin){CLOUD.skipUntil=Date.now()+4000;return false;}}try{await fn(pin);store.set("cal_pin",pin);return true;}catch(e){if(e.pin){pin="";store.set("cal_pin","");wrong=true;continue;}toast(T("cloudErr"));return false;}}return false;}
+async function withPin(fn){try{await fn("");return true;}catch(e){toast(T("cloudErr"));return false;}}
 async function pushDay(k){const list=LOCAL.days[k];if(!list)return;const ok=await withPin(pin=>cloudRpc("save_day",{p_pin:pin,p_key:k,p_events:list,p_by:"web"}));if(ok){CLOUD.days[k]=list;delete LOCAL.days[k];store.set("cal_edits_v1",LOCAL);render();updateShareBar();toast(T("savedCloud"));}}
 async function pushPending(){for(const k of Object.keys(LOCAL.days))await pushDay(k);}
 setInterval(()=>{if(!document.hidden)pullCloud();},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pullCloud();});
@@ -2531,7 +2565,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.1";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.2";},1500);
 
 </script>
 </body>
