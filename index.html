@@ -682,52 +682,52 @@ function setSfx(on){sfxOn=on;try{const c=ctxA(),m=sfxOut();m.gain.cancelSchedule
 const music=(()=>{
   const N={B3:246.94,C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
   const TR=[
-   {beat:.27,bar:4,vol:.14,bell:true,
+   {beat:.42,bar:4,vol:.13,bell:true,
     mel:[["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],["E5",1],["D5",1],["D5",1],["E5",1],["D5",2],["G5",2],
          ["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],["G5",1],["G5",1],["F5",1],["D5",1],["C5",4]],
     bass:["C3","C3","C3","C3","F3","C3","D3","G3","C3","C3","C3","C3","F3","C3","G3","C3"]},
-   {beat:.5,bar:3,vol:.12,bell:false,
+   {beat:.62,bar:3,vol:.12,bell:false,
     mel:[["G4",1.5],["A4",.5],["G4",1],["E4",3],["G4",1.5],["A4",.5],["G4",1],["E4",3],["D5",2],["D5",1],["B4",3],["C5",2],["C5",1],["G4",3],["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3],
          ["A4",2],["A4",1],["C5",1.5],["B4",.5],["A4",1],["G4",1.5],["A4",.5],["G4",1],["E4",3],["D5",2],["D5",1],["F5",1.5],["D5",.5],["B4",1],["C5",3],["E5",3],["C5",1.5],["G4",.5],["E4",1],["G4",1.5],["F4",.5],["D4",1],["C4",6]],
     bass:["C3","C3","C3","C3","G3","G3","C3","C3","F3","F3","C3","C3","F3","F3","C3","C3","G3","G3","C3","C3","C3","G3","C3","C3"]},
    // Deck the Halls (villancico galés, para Coco 🏴)
-   {beat:.3,bar:4,vol:.13,bell:true,
+   {beat:.46,bar:4,vol:.12,bell:true,
     mel:[["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1],["D4",.5],["E4",.5],["F4",.5],["D4",.5],["E4",1.5],["D4",.5],["C4",1],["B3",1],["C4",2],
          ["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1],["D4",.5],["E4",.5],["F4",.5],["D4",.5],["E4",1.5],["D4",.5],["C4",1],["B3",1],["C4",2],
          ["D4",1.5],["E4",.5],["F4",1],["D4",1],["E4",1.5],["F4",.5],["G4",1],["D4",1],["E4",.5],["F4",.5],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",1],["G4",2],
          ["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1],["A4",.5],["A4",.5],["A4",.5],["A4",.5],["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",2]],
     bass:["C3","C3","G3","C3","C3","C3","G3","C3","G3","C3","G3","G3","C3","C3","F3","C3"]},
    // Joy to the World
-   {beat:.32,bar:4,vol:.13,bell:true,
+   {beat:.48,bar:4,vol:.12,bell:true,
     mel:[["C5",1],["B4",.75],["A4",.25],["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1.5],["G4",.5],["A4",1.5],["A4",.5],["B4",1.5],["B4",.5],["C5",3],
          ["C5",.5],["C5",.5],["B4",.5],["A4",.5],["G4",.5],["G4",.75],["F4",.25],["E4",.5],["C5",.5],["C5",.5],["B4",.5],["A4",.5],["G4",.5],["G4",.75],["F4",.25],["E4",.5],
          ["E4",.5],["E4",.5],["E4",.5],["E4",.5],["E4",.25],["F4",.25],["G4",1.5],["F4",.25],["E4",.25],["D4",.5],["D4",.5],["D4",.5],["D4",.25],["E4",.25],["F4",1.5],
          ["E4",.25],["D4",.25],["C4",.5],["C5",1],["A4",.5],["G4",.75],["F4",.25],["E4",.5],["F4",.5],["E4",1],["D4",1],["C4",2]],
     bass:["C3","C3","F3","G3","C3","G3","C3","G3","F3","C3"]},
    // O Tannenbaum (Oh árbol de Navidad)
-   {beat:.42,bar:3,vol:.13,bell:true,
+   {beat:.6,bar:3,vol:.12,bell:true,
     mel:[["G3",1],["C4",.75],["C4",.25],["C4",1.5],["D4",.5],["E4",.75],["E4",.25],["E4",1.5],["E4",.5],["D4",.5],["E4",.5],["F4",1],["B3",1],["D4",1],["C4",1],
          ["G3",1],["C4",.75],["C4",.25],["C4",1.5],["D4",.5],["E4",.75],["E4",.25],["E4",1.5],["E4",.5],["D4",.5],["E4",.5],["F4",1],["B3",1],["D4",1],["C4",2],
          ["G4",.5],["G4",.5],["E4",.5],["A4",1.5],["G4",.5],["G4",.5],["F4",.5],["F4",1.5],["F4",.5],["F4",.5],["D4",.5],["G4",1.5],["F4",.5],["F4",.5],["E4",.5],["E4",2],
          ["G3",1],["C4",.75],["C4",.25],["C4",1.5],["D4",.5],["E4",.75],["E4",.25],["E4",1.5],["E4",.5],["D4",.5],["E4",.5],["F4",1],["B3",1],["D4",1],["C4",3]],
     bass:["C3","C3","C3","G3","C3","C3","C3","G3","C3","F3","G3","C3","C3","C3","C3","G3","C3","C3"]},
    // We Wish You a Merry Christmas
-   {beat:.36,bar:3,vol:.13,bell:true,
+   {beat:.52,bar:3,vol:.12,bell:true,
     mel:[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",2],
          ["G4",1],["C5",1],["C5",1],["C5",1],["B4",2],["B4",1],["C5",1],["B4",1],["A4",1],["G4",2],["D5",1],["E5",1],["D5",1],["C5",1],["G5",1],["G4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",2]],
     bass:["C3","F3","D3","G3","C3","F3","G3","C3","C3","G3","G3","C3","C3","G3","G3","C3"]}];
   let master,loopGain,timer,playing=false,ti=0;
-  function note(t,f,d,v,g,bell){const c=actx;(bell?[1,2.01,3.02]:[1,2]).forEach((h,i)=>{const o=c.createOscillator(),a=c.createGain();o.type=i?"sine":(bell?"triangle":"sine");o.frequency.value=f*h;
-    const att=bell?.01:.06,rel=bell?Math.max(d,.35)+.4:d+.6;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v/(i*2.5+1),t+att);a.gain.exponentialRampToValueAtTime(.0001,t+rel);o.connect(a).connect(g);o.start(t);o.stop(t+rel+.1);});}
+  function note(t,f,d,v,g,bell){const c=actx;(bell?[1,2,4.01]:[1,2]).forEach((h,i)=>{const o=c.createOscillator(),a=c.createGain();o.type="sine";o.frequency.value=f*h;
+    const att=bell?.018:.08,rel=bell?Math.max(d,.5)+1.1:d+.9;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v/(i*(bell?3.2:2.5)+1),t+att);a.gain.exponentialRampToValueAtTime(.0001,t+rel);o.connect(a).connect(g);o.start(t);o.stop(t+rel+.1);});}
   function loop(){const tr=TR[ti],c=actx;loopGain=c.createGain();loopGain.connect(master);let t=c.currentTime+.08;const t0=t;
     tr.mel.forEach(([n,d])=>{note(t,N[n],d*tr.beat,tr.vol,loopGain,tr.bell);t+=d*tr.beat;});
     tr.bass.forEach((n,i)=>{note(t0+i*tr.bar*tr.beat,N[n],tr.bar*tr.beat,tr.vol*.45,loopGain,false);note(t0+i*tr.bar*tr.beat+tr.beat,N[n]*1.5,tr.beat*(tr.bar-1),tr.vol*.18,loopGain,false);});
-    if(tr.bell)for(let s=t0;s<t;s+=tr.beat){const b=c.createBufferSource(),buf=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),chn=buf.getChannelData(0);for(let i=0;i<chn.length;i++)chn[i]=(Math.random()*2-1)*Math.pow(1-i/chn.length,3);b.buffer=buf;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=6500;const g=c.createGain();g.gain.value=.04;b.connect(hp).connect(g).connect(loopGain);b.start(s);}
+    if(tr.bell)for(let s=t0;s<t;s+=tr.beat*tr.bar){const b=c.createBufferSource(),buf=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),chn=buf.getChannelData(0);for(let i=0;i<chn.length;i++)chn[i]=(Math.random()*2-1)*Math.pow(1-i/chn.length,3);b.buffer=buf;const hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=6500;const g=c.createGain();g.gain.value=.018;b.connect(hp).connect(g).connect(loopGain);b.start(s);}
     timer=setTimeout(loop,(t-c.currentTime+tr.beat*2)*1000);}
   function stopLoop(){clearTimeout(timer);if(loopGain){try{loopGain.disconnect()}catch(e){}}playing=false;}
   return {
     init(track){ti=(track|0)%TR.length;},
-    start(){try{ctxA();if(!master){master=actx.createGain();master.gain.value=.55;master.connect(actx.destination);}if(playing)return;playing=true;loop();}catch(e){playing=false;}},
+    start(){try{ctxA();if(!master){master=actx.createGain();master.gain.value=.55;master.connect(actx.destination);try{const sr=actx.sampleRate,len=Math.floor(sr*2.6),ir=actx.createBuffer(2,len,sr);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}const cv=actx.createConvolver();cv.buffer=ir;const wet=actx.createGain();wet.gain.value=.32;master.connect(cv).connect(wet).connect(actx.destination);}catch(err){}}if(playing)return;playing=true;loop();}catch(e){playing=false;}},
     stop(){stopLoop();},
     next(){ti=(ti+1)%TR.length;if(playing){stopLoop();this.start();}return ti;},
     duck(on){if(master)master.gain.setTargetAtTime(on?.15:.55,actx.currentTime,.4);},
@@ -2657,7 +2657,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.8";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.9";},1500);
 
 </script>
 </body>
