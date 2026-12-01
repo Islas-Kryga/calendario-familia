@@ -241,6 +241,9 @@ html,body{overflow-x:clip;max-width:100%}#garland{overflow:hidden;max-width:100v
 .pc .shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}.pc:hover .shine{transform:translateX(120%)}
 .cats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:8px;scrollbar-width:none;scroll-snap-type:x proximity}.cats::-webkit-scrollbar{display:none}.cats .chip{flex:none;scroll-snap-align:start}
 @media (max-width:720px){.strip{grid-auto-columns:72%}.iar{display:none}.ihead h3{font-size:19px}}
+.todaypill{display:inline-flex;align-items:center;gap:8px;margin:0 auto 14px;padding:7px 16px 7px 10px;border-radius:999px;background:rgba(255,250,240,.12);border:1px solid rgba(242,195,91,.55);color:#fff7e6;font:500 14px Inter;letter-spacing:.02em;box-shadow:0 6px 18px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.todaypill .tp-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);font-size:15px}.todaypill #todayLine::first-letter{text-transform:uppercase}
+footer .ver{opacity:.55;font-size:12px;letter-spacing:.08em}
 .nametag{position:absolute;transform:translate(-50%,0);background:rgba(255,250,240,.92);color:#2b1b14;font:700 clamp(9.5px,2.6vw,11.5px) Inter,sans-serif;padding:2px clamp(5px,1.4vw,8px);border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
 .z2svg [data-tap]{cursor:pointer}
 @keyframes z2popup{0%{opacity:0;transform:translateY(6px) scale(.5)}20%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-46px) scale(1)}}.z2-popup{animation:z2popup 1.5s ease-out forwards;transform-box:fill-box;transform-origin:center}
@@ -269,6 +272,7 @@ html,body{overflow-x:clip;max-width:100%}#garland{overflow:hidden;max-width:100v
 </div>
 <main id="main"><div class="wrap">
   <header>
+    <div class="todaypill"><span class="tp-ic">🗓️</span><span id="todayLine"></span></div>
     <div class="kicker" data-i="kicker"></div>
     <h1 data-i="title"></h1>
     <p class="sub" data-i="sub"></p>
@@ -302,7 +306,7 @@ html,body{overflow-x:clip;max-width:100%}#garland{overflow:hidden;max-width:100v
     <div class="chips cats" id="cats"></div>
     <div class="cards" id="pool"></div>
   </section>
-  <footer><span data-i="footer"></span><small id="todayLine"></small><small data-i="footer2"></small><small id="modeLine" style="opacity:.6"></small></footer>
+  <footer><span data-i="footer"></span><small data-i="footer2"></small><small id="modeLine" class="ver"></small></footer>
 </div></main>
 <div class="overlay" id="ov"></div>
 <div class="panel" id="panel" role="dialog" aria-modal="true"></div>
@@ -2459,7 +2463,7 @@ async function publishAll(){try{const merged={days:Object.assign({},SHARED.days,
 function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>el.innerHTML=T(el.dataset.i));
   ["langTop","langIntro"].forEach(id=>{const c=document.getElementById(id);c.innerHTML=["es","en","fr"].map(l=>`<button class="${l===lang?"on":""}" data-l="${l}">${l.toUpperCase()}</button>`).join("");
     c.querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set("lang",lang);applyLang();});});
-  document.getElementById("todayLine").textContent=T("today").replace("{d}",new Intl.DateTimeFormat(loc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date()));
+  document.getElementById("todayLine").textContent=new Intl.DateTimeFormat(loc(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
   render();renderCats();renderPool();tick();updateShareBar();
   if(panelEl.classList.contains("open")&&!panelEl.dataset.form)(current&&current.startsWith("idea:"))?openIdea(current.slice(5)):current&&open(current);}
 
@@ -2657,7 +2661,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.9";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent="v9.0";m.title=window.__mode==="3D"?"3D":"2.5D";},1500);
 
 </script>
 </body>
