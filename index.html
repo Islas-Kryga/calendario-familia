@@ -64,8 +64,8 @@ header p.sub{color:#f0fbf4;max-width:680px;margin:0 auto;font-size:1.15rem;line-
 .countlbl{text-align:center;color:#f0fbf4;font-size:1.1rem;margin:8px auto 0;max-width:600px;line-height:1.55}
 .stagewrap{position:relative;border-radius:22px;overflow:hidden;background:#1b2a3f}
 .stagewrap canvas{display:block;width:100%!important;height:100%!important}
-.capbox{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(rgba(0,0,0,.28),transparent);z-index:5;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;padding:4% 16px 0}
-.capt{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:clamp(15px,2.4vw,22px);color:#fff;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .9s var(--ease),transform .9s var(--ease);text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.6);background:rgba(18,10,14,.72);padding:6px 18px 8px;border-radius:999px;border:1px solid rgba(255,214,120,.35);box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:92%}
+.capbox{position:absolute;left:0;right:60px;bottom:0;z-index:3;pointer-events:none;display:flex;align-items:flex-end;justify-content:flex-start;padding:0 0 12px 12px}
+.capt{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:clamp(12.5px,1.8vw,17px);color:#fff;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .9s var(--ease),transform .9s var(--ease);text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.6);background:rgba(18,10,14,.72);padding:6px 18px 8px;border-radius:999px;border:1px solid rgba(255,214,120,.35);box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:92%}
 .capt.on{opacity:1;transform:none}
 .fadeov{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
 .fadeov.on{opacity:1}
@@ -245,7 +245,7 @@ html,body{overflow-x:clip;max-width:100%}#garland{overflow:hidden;max-width:100v
 .z2svg [data-tap]{cursor:pointer}
 @keyframes z2popup{0%{opacity:0;transform:translateY(6px) scale(.5)}20%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-46px) scale(1)}}.z2-popup{animation:z2popup 1.5s ease-out forwards;transform-box:fill-box;transform-origin:center}
 @keyframes z2burstT{0%{filter:brightness(1)}30%{filter:brightness(1.6) drop-shadow(0 0 8px #ffd36b)}100%{filter:brightness(1)}}.z2-burstT{animation:z2burstT 1.2s ease-out}
-.bubble.live{animation:bubIn .4s cubic-bezier(.3,1.4,.5,1) both;z-index:4}
+.bubble.live{animation:bubIn .4s cubic-bezier(.3,1.4,.5,1) both;z-index:6}
 @keyframes bubIn{from{opacity:0;transform:translate(-50%,-80%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.z2svg *{animation-duration:0s!important}}
 </style>
@@ -1105,7 +1105,7 @@ function createStage(container,build,opts={}){
       fam(ids,x0,z,gap=.85,o={}){return ids.map((id,i)=>S.person(id,x0+i*gap,z,typeof o==="function"?o(id,i):o));},
       at(time,fn){events.push({time,fn,done:false});},
       cam(keys){camKeys=keys;},
-      caps(list,D=3.2,start=.4){list.forEach((c,i)=>{S.at(start+i*D,()=>{capt.classList.remove("on");setTimeout(()=>{capt.textContent=L(c);capt.classList.add("on");},i?350:0);});});},
+      caps(list,D=3.2,start=.4){list.forEach((c,i)=>{S.at(start+i*D,()=>{capt.classList.remove("on");setTimeout(()=>{capt.textContent=L(c);capt.classList.add("on");clearTimeout(capt._h);capt._h=setTimeout(()=>capt.classList.remove("on"),3200);},i?350:0);});});},
       sfx(time,name,...a){S.at(time,()=>SFX.play(name,bus,...a));},
       fade(time){S.at(time-.6,()=>fadeov.classList.add("on"));S.at(time+.1,()=>fadeov.classList.remove("on"));},
       flash(time){S.at(time,()=>{flashov.style.transition="none";flashov.style.opacity=".9";requestAnimationFrame(()=>{flashov.style.transition="opacity .8s";flashov.style.opacity="0";});});},
@@ -2088,7 +2088,7 @@ function createStage2D(container,name,opts={}){
     interactive(){/* los personajes ya responden al toque */}};
   function setup(){mk();S._interior=false;{const w=wrap.clientWidth||640,h=wrap.clientHeight||360,vw=Math.min(640,360*w/h);S.vx0=320-vw/2;S.vx1=320+vw/2;}t=0;events=[];ticks=[];people=[];camKeys=[[0,0,1]];capt.classList.remove("on");fadeov.classList.remove("on");
     fn(S,opts.param);
-    (CAPS[name]||(opts.param&&opts.param.titulo?[opts.param.titulo]:[])).forEach((c,i)=>S.at(.4+i*3.2,()=>{capt.classList.remove("on");setTimeout(()=>{capt.textContent=L_(c);capt.classList.add("on");},i?350:0);}));
+    (CAPS[name]||(opts.param&&opts.param.titulo?[opts.param.titulo]:[])).forEach((c,i)=>S.at(.4+i*3.2,()=>{capt.classList.remove("on");setTimeout(()=>{capt.textContent=L_(c);capt.classList.add("on");clearTimeout(capt._h);capt._h=setTimeout(()=>capt.classList.remove("on"),3200);},i?350:0);}));
     (AMB[name]||[]).forEach(([tt,n,...ar])=>S.sfx(tt,n,...ar));
     (PHR[name]||[]).forEach(([tt,id,txt])=>S.at(tt,()=>{const p=people.find(q=>q.f.id===id);if(p)p.say(txt);}));
     events.sort((a,b)=>a.time-b.time);clock=performance.now();}
@@ -2657,7 +2657,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.7";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.8";},1500);
 
 </script>
 </body>
