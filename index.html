@@ -808,6 +808,7 @@ function makePerson(f,opt={}){
     else if(kind==="candle"){g.add(P(cyl(.018,.018,.12,"#fff6e6"),0,-.04,.05));const fl=P(sph(.018,emi("#ffb02e",2)),0,.04,.05);fl.scale.y=1.6;g.add(fl);const hl=halo("#ffb347",.35,.8);hl.position.set(0,.05,.05);g.add(hl);g.userData.flame=fl;}
     else if(kind==="glass"){g.add(P(cyl(.03,.012,.07,mat("#e8f4ff",{transparent:true,opacity:.6,roughness:.1})),0,.0,.05),P(cyl(.004,.004,.06,"#e8f4ff"),0,-.06,.05));}
     else if(kind==="saw"){const b=P(box(.03,.32,.006,"#c9ccd6",{metalness:.8,roughness:.3}),0,-.18,.03);g.add(b);g.add(P(box(.05,.08,.04,"#6b3f22"),0,-.02,.03));}
+    else if(kind==="suitcase"){g.add(P(cyl(.012,.012,.42,"#555"),0,-.2,.04));g.add(P(box(.3,.42,.17,"#1f4f8f"),0,-.6,.06));g.add(P(box(.31,.05,.18,"#c8102e"),0,-.52,.06));[-.1,.1].forEach(x=>g.add(P(sph(.03,"#222"),x,-.83,.06)));}
     else if(kind==="bag"){g.add(P(box(.16,.18,.07,["#c8323f","#f2c35b","#2e9e5b","#4aa8e8"][Math.floor(Math.random()*4)]),0,-.14,0));}
     else if(kind==="dumbbell"){g.add(P(cyl(.012,.012,.18,"#555",null,8),0,0,0),P(cyl(.04,.04,.04,"#222"),0,.09,0),P(cyl(.04,.04,.04,"#222"),0,-.09,0));g.rotation.z=Math.PI/2;}
     else if(kind==="taco"){const s=emojiSprite("🌮",.3);s.position.set(0,.02,.1);g.add(s);}
@@ -1185,19 +1186,53 @@ function forest(S,n=30,r0=8,r1=30,c="#2c5a47",zmax=-2){for(let i=0;i<n;i++){cons
 const SCENES = {
  /* ---------- 6 dic: llegada ---------- */
  llegada(S){
-  S.env({sky:["#1b2850","#6a4a7a","#e59a7a","#ffd7a3"],fog:["#c88a7a",30,110],ground:"#3a3f55",hemi:["#ffd7b0","#2a2e45",.6],sun:{color:"#ffc89a",i:1.1,pos:[-8,5,6]},sunDisc:[14,2,-70,5],stars:200});
-  cityRow(S,-48,30,110,5,18,.55,"#2a2f4a");cityRow(S,-62,24,130,8,24,.35,"#33395a");  S.add(PROPS.terminal(),-2,0,-16);
-  {const cols=["#6a6f88","#8a4a3a","#3a6a5a","#c98a2b","#4a4a6a","#a03a5a","#2f5d50","#5a4a3a","#7a8aa8","#3a3f55"];for(let i=0;i<10;i++){const f={id:"",coat:cols[i],scarf:cols[(i+4)%10],skin:["#e2b285","#c99566","#a8754e","#d9a777"][i%4],hair:["#1a1410","#5a3420","#2a221d","#c9a05a"][i%4],hairStyle:i%3?"short":"long",pants:["#2a2c38","#3d6da8","#4a3a32"][i%3],h:.9+R(0,.12)};
-    const p=S.person(f,R(-10,10),-4.5-R(0,3),{act:"walk",R:"bag"});const sp=R(.5,.9)*(i%2?1:-1),x0=p.root.position.x;p.root.rotation.y=sp>0?Math.PI/2:-Math.PI/2;S.tick(t=>{p.root.position.x=((x0+t*sp+30)%24)-12;});}}for(let i=0;i<24;i++){const h=halo(i%2?"#ffd36b":"#7fd1ff",.35,.9);h.position.set(-24+i*2,.15,-7);S.scene.add(h);}
-  const pl=S.add(PROPS.plane(),-40,14,-9);pl.rotation.y=0;pl.scale.setScalar(.9);
-  S.tick(t=>{const u=clamp(t/6.5,0,1),e=1-Math.pow(1-u,2);pl.position.set(lerp(-40,6,e)+Math.max(0,t-6.5)*4,lerp(14,.9,ease(u)),-9);pl.rotation.z=lerp(-.12,0,u);if(S.sunMesh){S.sunMesh.position.y=2+Math.min(t,12)*.35;S.sunHalo.position.y=S.sunMesh.position.y;}});
-  const host=S.fam(HOST5,-1.9,1.2,.75,(id,i)=>({act:i===2?"wave":"idle",hat:"beanie",hatColor:["#c8323f","#2f5d50","#34568b","#c98a2b","#7b5ea7"][i]}));
-  const coco=S.person("prima",7,1,{act:"walk"});const pil=S.person("primo",8,1.4,{act:"idle"});pil.root.visible=false;
-  S.at(3.2,()=>coco.moveTo(2.4,1.3,2.6,S.t,"cheer","walk",0));S.at(3.6,()=>host.forEach(p=>p.act("wave")));S.sfx(4.4,"chimes");
-  S.at(6.6,()=>{pil.root.visible=true;pil.root.position.set(7.5,0,1.6);pil.moveTo(3.2,1.7,2.4,S.t,"wave","walk",0);});S.sfx(8.6,"chimes");
-  S.at(9.4,()=>{host.forEach(p=>p.act("cheer"));const h=PROPS.heart("#ff6b81",.35);S.add(h,.6,2.9,1.2);S.tick(t=>{h.rotation.y=t*1.5;h.position.y=2.9+Math.sin(t*2)*.1;});});S.sfx(9.4,"sparkle");
-  S.sfx(.3,"plane");S.cam([[0,[0,3,12],[0,2.6,-8]],[6,[.8,1.9,7.5],[.8,1.4,0]],[12,[.6,1.7,5.6],[.6,1.2,1]]]);
-  S.caps(CAPS.llegada);},
+  S.env({sky:["#1b2850","#6a4a7a","#e59a7a","#ffd7a3"],fog:["#c88a7a",40,140],ground:"#3a3f55",hemi:["#ffd7b0","#2a2e45",.75],sun:{color:"#ffc89a",i:1.2,pos:[-8,6,6]},sunDisc:[14,2,-70,5],stars:200});
+  /* ===== Parte 1: aeropuerto (pista, terminal, pasillos, torre, aviones en puertas) ===== */
+  cityRow(S,-60,30,140,6,20,.5,"#2a2f4a");
+  S.add(box(80,.02,6,"#2a2d3a"),0,.012,-8);for(let i=-19;i<20;i++){S.add(box(1.4,.02,.12,"#f2f2f2"),i*2.2,.03,-8);}
+  for(let i=0;i<34;i++){[-11,-5].forEach((z,k)=>{const h=halo(k?"#7fd1ff":"#ffd36b",.4,.8);h.position.set(-36+i*2.2,.12,z);S.scene.add(h);});}
+  // terminal larga de cristal con techo ondulado
+  const T=new TH.Group();T.add(P(box(46,5,7,"#cfd6e2"),0,2.5,0));const glassM=new TH.MeshStandardMaterial({color:"#3a4a6a",emissive:"#ffcf8a",emissiveIntensity:.35,roughness:.15,metalness:.6});
+  T.add(P(new TH.Mesh(new TH.BoxGeometry(44,3.6,.1),glassM),0,2.1,3.56));for(let i=-22;i<=22;i+=2)T.add(P(box(.12,4,.15,"#e8edf4"),i,2.1,3.6));
+  T.add(P(box(48,.4,8,"#b8c0cc"),0,5.2,0));T.add(P(box(48,.25,8.4,"#e8edf4"),0,5.5,0));S.add(T,-2,0,-22);
+  const sign=textSprite("Aeropuerto CDMX · Terminal 2",{size:2.2,color:"#ffffff",bg:"#1d2a4a",w:2048});sign.position.set(-2,7.2,-18.3);S.scene.add(sign);
+  // torre de control
+  S.add(cyl(.7,.9,12,"#d8dde6"),20,6,-26);S.add(cyl(2,1.4,1.6,"#2a3a5a"),20,12.6,-26);S.add(cyl(2.2,2.2,.25,"#e8edf4"),20,13.5,-26);const bl=S.add(sph(.18,emi("#ff4040",2)),20,14.6,-26);S.tick(t=>{bl.visible=Math.sin(t*4)>0;});
+  // pasillos (fingers) con aviones estacionados
+  [-14,-2,10].forEach((x,k)=>{const jb=S.add(box(1.4,1.4,6,"#c9ced8"),x,3.2,-15.5);jb.rotation.y=.1;S.add(cyl(.18,.18,3,"#8a909c"),x,1.5,-13.2);
+    const p=PROPS.plane();p.scale.setScalar(.75);p.rotation.y=Math.PI/2+(k-1)*.04;S.add(p,x+1.2,0,-11.5);});
+  // vehículos de pista
+  [[-20,-6,"#f2c35b"],[4,-5.5,"#e8e8ea"]].forEach(([x,z,c],k)=>{const car=S.add(PROPS.car(c),x,0,z);car.scale.setScalar(.8);S.tick(t=>{car.position.x=x+Math.sin(t*.4+k)*3;});});
+  // avión que aterriza
+  const pl=S.add(PROPS.plane(),-44,14,-8);pl.scale.setScalar(1.1);
+  S.tick(t=>{if(t>8)return;const u=clamp(t/6,0,1),e2=1-Math.pow(1-u,2);pl.position.set(lerp(-44,4,e2)+Math.max(0,t-6)*3,lerp(14,.95,ease(u)),-8);pl.rotation.z=lerp(-.14,0,u);if(S.sunMesh){S.sunMesh.position.y=2+Math.min(t,12)*.35;S.sunHalo.position.y=S.sunMesh.position.y;}});
+  S.sfx(.3,"plane");S.sfx(5.8,"thud");
+  /* ===== Parte 2: sala de llegadas (en x=70) ===== */
+  const AX=70;S.add(box(30,.04,20,"#d9dde4"),AX,.02,0);for(let i=-7;i<=7;i++)S.add(box(.04,.05,20,"#c2c8d2"),AX+i*2,.03,0);
+  const wall=S.add(box(30,6,.3,"#e8ecf2"),AX,3,-5);const gl=new TH.Mesh(new TH.BoxGeometry(26,3.4,.1),glassM);gl.position.set(AX,2.3,-4.8);S.scene.add(gl);
+  const pPark=PROPS.plane();pPark.scale.setScalar(.8);pPark.rotation.y=Math.PI/2;S.add(pPark,AX+4,0,-13);
+  const doorL=S.add(box(1.2,2.6,.1,"#9fb8d0"),AX-.6,1.3,-4.6),doorR=S.add(box(1.2,2.6,.1,"#9fb8d0"),AX+.6,1.3,-4.6);
+  const arr=textSprite("Llegadas · Arrivals",{size:1.0,color:"#ffd36b",bg:"#1d2a4a",w:1536});arr.position.set(AX,4.4,-4.5);S.scene.add(arr);
+  for(let i=0;i<8;i++){const lt=S.add(box(1.6,.06,.4,emi("#fff6e0",1.2)),AX-10+i*2.9,5.9,-1+((i%2)*2));}
+  // viajeros con maletas
+  {const cols=["#6a6f88","#8a4a3a","#3a6a5a","#c98a2b","#4a4a6a","#a03a5a","#2f5d50","#5a4a3a","#7a8aa8","#3a3f55","#8a6a4a","#4a6a8a"];for(let i=0;i<12;i++){const f={id:"",coat:cols[i],scarf:cols[(i+4)%12],skin:["#e2b285","#c99566","#a8754e","#d9a777"][i%4],hair:["#1a1410","#5a3420","#2a221d","#c9a05a"][i%4],hairStyle:i%3?"short":"long",pants:["#2a2c38","#3d6da8","#4a3a32"][i%3],h:.9+R(0,.12)};
+    const z=-3.4+(i%3)*.5,x0=AX+R(-12,12),sp=R(.45,.8)*(i%2?1:-1);const p=S.person(f,x0,z,{act:"walk",R:"suitcase"});p.root.rotation.y=sp>0?Math.PI/2:-Math.PI/2;S.tick(t=>{p.root.position.x=AX+(((x0-AX)+t*sp+36)%26)-13;});}}
+  // familia esperando con letrero
+  const host=S.fam(HOST5,AX-3,1.6,.78,(id,i)=>({act:"idle",hat:"beanie"}));
+  const ws=textSprite("¡Bienvenidos Coco y Piyos! ❤️",{size:.55,color:"#c8323f",bg:"#fffaf0",w:2048});ws.position.set(AX-1.4,3.05,1.9);S.scene.add(ws);ws.visible=false;
+  const coco=S.person("prima",AX,-4.2,{act:"walk"});const piy=S.person("primo",AX,-4.2,{act:"walk"});coco.hold("L","suitcase");piy.hold("L","suitcase");coco.root.visible=false;piy.root.visible=false;
+  S.at(8,()=>{ws.visible=true;host[2].act("wave");});
+  S.at(8.6,()=>{doorL.position.x=AX-1.6;doorR.position.x=AX+1.6;coco.root.visible=true;coco.moveTo(AX+1.4,1.5,2.4,S.t,"cheer","walk",0);});S.sfx(8.6,"chimes");
+  S.at(10.8,()=>{host.forEach(p=>p.act("cheer"));coco.hold("L",null);const h=PROPS.heart("#ff6b81",.28);S.add(h,AX+.6,3.2,1.4);S.tick(t=>{h.rotation.y=t*1.5;});});S.sfx(10.8,"sparkle");
+  S.at(11.6,()=>{piy.root.visible=true;piy.moveTo(AX+2.3,1.7,2.4,S.t,"wave","walk",0);});S.sfx(13.6,"chimes");
+  S.at(14.2,()=>{piy.hold("L",null);piy.act("cheer");host.forEach(p=>p.act("wave"));});
+  S.fade(7.2);
+  S.cam([[0,[-10,2.4,9],[-6,2.2,-10]],[6.5,[2,1.8,5],[4,1.4,-8]],
+    [7.3,[AX-.2,2.3,9.2],[AX-.2,1.5,0],"cut"],[10.2,[AX+.2,2,7.6],[AX+.2,1.4,.6]],
+    [10.3,[AX-.6,1.75,4.6],[AX-.2,1.45,1.3],"cut"],[13,[AX+.4,1.7,4.2],[AX+.4,1.45,1.4]],
+    [13.1,[AX+2.4,1.7,4.3],[AX+2.1,1.45,1.6],"cut"],[15.2,[AX+2.2,1.65,3.9],[AX+2.1,1.45,1.6]],
+    [15.3,[AX-.2,2.2,8.4],[AX-.2,1.4,1],"cut"],[19,[AX-.2,2.1,7.6],[AX-.2,1.4,1]]]);
+  S.caps([CAPS.llegada[0]],1,.4);S.caps([CAPS.llegada[1]],1,4.2);S.caps([CAPS.llegada[2]],1,11.6);S.caps([CAPS.llegada[3]],1,14.6);},
 
  /* ---------- 6 dic: árbol ---------- */
  arbol(S){
@@ -1613,7 +1648,7 @@ const GIFT_MSG=["¡Bienvenida, Coco! Esta es tu casa 🏠❤️","¡Bienvenido, 
 let _gi=-1;function nextGift(){_gi=(_gi+1)%GIFT_MSG.length;return GIFT_MSG[_gi];}
 function nextPhrase(id){const ls=PERS[id]||["¡Hola! 👋","¡Qué padre!","¡Feliz Navidad!"];let b=_bags[id];if(!b||!b.length){b=_bags[id]=ls.map((_,i)=>i).sort(()=>Math.random()-.5);}return ls[b.pop()];}
 const PHR={
-  llegada:[[2.2,"mama","¡Ya casi llegan!"],[6.4,"prima","¡Hola, familia! ¡Ya llegué! 🇬🇧"],[7.8,"papa","¡Bienvenida, Coco!"],[9.4,"primo","¡Uay! ¡Ya estoy aquí!"],[11,"yo","¡Ahora sí, completos!"]],
+  llegada:[[8.2,"mama","¡Ahí viene Coco!"],[9.6,"prima","¡Hola, familia! ¡Ya llegué! 🇬🇧"],[11,"papa","¡Bienvenida, Coco!"],[13,"primo","¡Uay! ¡Ya estoy aquí!"],[15.6,"yo","¡Ahora sí, completos!"]],
   arbol:[[1.5,"hermano","¡Ya llegamos a Amecameca!"],[3.6,"yo","¡Este árbol está perfecto!"],[7.6,"prima","¡Timber! 🌲"],[11,"papa","¡Este conejo está buenísimo!"],[17,"hermana","Aquí trabajaba yo 🏥"]],
   bienvenida:[[1.2,"papa","¡Bienvenidos a casa!"],[3.6,"mama","¡Salud por estar juntos!"],[5.4,"prima","¡Cómo extrañaba esta comida!"],[11,"primo","¿Dónde cuelgo mi esfera?"],[15.6,"yo","¡Pide un deseo!"]],
   descanso:[[1,"prima","Zzz… jet lag…"],[4,"mama","¿Más ponche?"],[8,"yo","¡La estrella!"]],
@@ -2565,7 +2600,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.2";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.4";},1500);
 
 </script>
 </body>
