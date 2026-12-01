@@ -239,7 +239,8 @@ html,body{overflow-x:clip;max-width:100%}#garland{overflow:hidden;max-width:100v
 .pc .thumb .em{display:inline-block;transition:transform .6s var(--ease);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}.pc:hover .thumb .em{transform:scale(1.18) rotate(-8deg) translateY(-4px)}
 .pc .thumb .em{animation:emfloat 4s ease-in-out infinite}@keyframes emfloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
 .pc .shine{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}.pc:hover .shine{transform:translateX(120%)}
-@media (max-width:720px){.cats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:none}.cats .chip{flex:none}.strip{grid-auto-columns:72%}.iar{display:none}.ihead h3{font-size:19px}}
+.cats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:8px;scrollbar-width:none;scroll-snap-type:x proximity}.cats::-webkit-scrollbar{display:none}.cats .chip{flex:none;scroll-snap-align:start}
+@media (max-width:720px){.strip{grid-auto-columns:72%}.iar{display:none}.ihead h3{font-size:19px}}
 .nametag{position:absolute;transform:translate(-50%,0);background:rgba(255,250,240,.92);color:#2b1b14;font:700 clamp(9.5px,2.6vw,11.5px) Inter,sans-serif;padding:2px clamp(5px,1.4vw,8px);border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3}
 .z2svg [data-tap]{cursor:pointer}
 @keyframes z2popup{0%{opacity:0;transform:translateY(6px) scale(.5)}20%{opacity:1;transform:translateY(-6px) scale(1.15)}100%{opacity:0;transform:translateY(-46px) scale(1)}}.z2-popup{animation:z2popup 1.5s ease-out forwards;transform-box:fill-box;transform-origin:center}
@@ -342,7 +343,7 @@ const UI = {
    free:"Día libre", nothing:"Día libre para descansar o improvisar 🌙",
    view:"▶ Ver animación", replay:"↻ Repetir", hide:"✕ Ocultar", prev:"← Anterior", next:"Siguiente →", dayN:"día {n} de 32",
    tPlan:"Confirmado", tProp:"Propuesta", tFest:"Fecha especial", sched:"Horario", seeAll:"Ver todas", fWho:"¿Quién va?", fCost:"Costo aprox.", fUrl:"Liga (opcional)", moreInfo:"Más información", fDur:"¿Cuántos días?", d1:"Sólo ese día", dN:"{n} días seguidos", sfxT:"Sonido de la animación", autoAnim:"(se elige sola según el título)", pinTitle:"PIN de la familia", pinWhy:"Para que todos vean el cambio, escribe el PIN familiar (sólo se pide una vez).", pinWrong:"PIN incorrecto, intenta otra vez.", savedCloud:"Guardado para toda la familia ☁️", cloudErr:"No se pudo guardar en la nube; quedó en este dispositivo.", syncNow:"Subir a la nube", more:"Ver detalles", wxLive:"pronóstico real", wxTyp:"clima típico de diciembre", opts:"Opciones para escoger", liked:"¡Anotado! 🙌", idea:"Idea",
-   tracks:["Jingle Bells","Noche de paz","Deck the Halls","We Wish You a Merry Christmas"], soundOn:"🔊 Sonido activado", soundOff:"🔇 Sonido apagado",
+   tracks:["Jingle Bells","Noche de paz","Deck the Halls","Joy to the World","Oh árbol de Navidad","We Wish You a Merry Christmas"], soundOn:"🔊 Sonido activado", soundOff:"🔇 Sonido apagado",
    edit:"✏️ Editar", del:"🗑️ Quitar", add:"➕ Agregar plan", restore:"↺ Restaurar original", save:"Guardar", cancel:"Cancelar",
    fEmoji:"Emoji", fTitle:"Título", fType:"Tipo", fTime:"Hora", fPlace:"Lugar", fDesc:"Descripción", fAnim:"Animación", fSched:"Horario (una línea por paso: 10:00 Desayuno)", fDate:"Día",
    addCal:"➕ Agregar al calendario", added:"Agregado al calendario ✅", removed:"Plan quitado", undo:"Deshacer", saved:"Guardado ✅",
@@ -364,7 +365,7 @@ const UI = {
    free:"Free day", nothing:"A free day to rest or improvise 🌙",
    view:"▶ Watch animation", replay:"↻ Replay", hide:"✕ Hide", prev:"← Previous", next:"Next →", dayN:"day {n} of 32",
    tPlan:"Confirmed", tProp:"Proposal", tFest:"Special date", sched:"Schedule", seeAll:"See all", fWho:"Who’s going?", fCost:"Approx. cost", fUrl:"Link (optional)", moreInfo:"More info", fDur:"How many days?", d1:"Just that day", dN:"{n} days in a row", sfxT:"Animation sound", autoAnim:"(picked from the title)", pinTitle:"Family PIN", pinWhy:"To share this change with everyone, enter the family PIN (asked only once).", pinWrong:"Wrong PIN, try again.", savedCloud:"Saved for the whole family ☁️", cloudErr:"Couldn’t save online; kept on this device.", syncNow:"Upload", more:"See details", wxLive:"live forecast", wxTyp:"typical December weather", opts:"Options to choose from", liked:"Noted! 🙌", idea:"Idea",
-   tracks:["Jingle Bells","Silent Night","Deck the Halls","We Wish You a Merry Christmas"], soundOn:"🔊 Sound on", soundOff:"🔇 Sound off",
+   tracks:["Jingle Bells","Silent Night","Deck the Halls","Joy to the World","O Christmas Tree","We Wish You a Merry Christmas"], soundOn:"🔊 Sound on", soundOff:"🔇 Sound off",
    edit:"✏️ Edit", del:"🗑️ Remove", add:"➕ Add plan", restore:"↺ Restore original", save:"Save", cancel:"Cancel",
    fEmoji:"Emoji", fTitle:"Title", fType:"Type", fTime:"Time", fPlace:"Place", fDesc:"Description", fAnim:"Animation", fSched:"Schedule (one line per step: 10:00 Breakfast)", fDate:"Day",
    addCal:"➕ Add to calendar", added:"Added to the calendar ✅", removed:"Plan removed", undo:"Undo", saved:"Saved ✅",
@@ -386,7 +387,7 @@ const UI = {
    free:"Jour libre", nothing:"Jour libre pour se reposer ou improviser 🌙",
    view:"▶ Voir l’animation", replay:"↻ Rejouer", hide:"✕ Masquer", prev:"← Précédent", next:"Suivant →", dayN:"jour {n} sur 32",
    tPlan:"Confirmé", tProp:"Proposition", tFest:"Date spéciale", sched:"Programme", seeAll:"Tout voir", fWho:"Qui vient ?", fCost:"Coût approx.", fUrl:"Lien (facultatif)", moreInfo:"Plus d’infos", fDur:"Combien de jours ?", d1:"Seulement ce jour", dN:"{n} jours de suite", sfxT:"Son de l’animation", autoAnim:"(choisie selon le titre)", pinTitle:"PIN de la famille", pinWhy:"Pour partager ce changement avec tous, saisis le PIN familial (demandé une seule fois).", pinWrong:"PIN incorrect, réessaie.", savedCloud:"Enregistré pour toute la famille ☁️", cloudErr:"Impossible d’enregistrer en ligne ; gardé sur cet appareil.", syncNow:"Envoyer", more:"Voir les détails", wxLive:"prévisions réelles", wxTyp:"météo typique de décembre", opts:"Options au choix", liked:"C’est noté ! 🙌", idea:"Idée",
-   tracks:["Jingle Bells","Douce nuit","Deck the Halls","We Wish You a Merry Christmas"], soundOn:"🔊 Son activé", soundOff:"🔇 Son coupé",
+   tracks:["Jingle Bells","Douce nuit","Deck the Halls","Joy to the World","Mon beau sapin","We Wish You a Merry Christmas"], soundOn:"🔊 Son activé", soundOff:"🔇 Son coupé",
    edit:"✏️ Modifier", del:"🗑️ Retirer", add:"➕ Ajouter", restore:"↺ Restaurer", save:"Enregistrer", cancel:"Annuler",
    fEmoji:"Emoji", fTitle:"Titre", fType:"Type", fTime:"Heure", fPlace:"Lieu", fDesc:"Description", fAnim:"Animation", fSched:"Programme (une ligne par étape : 10:00 Petit-déj)", fDate:"Jour",
    addCal:"➕ Ajouter au calendrier", added:"Ajouté au calendrier ✅", removed:"Plan retiré", undo:"Annuler", saved:"Enregistré ✅",
@@ -696,6 +697,20 @@ const music=(()=>{
          ["D4",1.5],["E4",.5],["F4",1],["D4",1],["E4",1.5],["F4",.5],["G4",1],["D4",1],["E4",.5],["F4",.5],["G4",1],["A4",.5],["B4",.5],["C5",1],["B4",1],["A4",1],["G4",2],
          ["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1],["D4",1],["E4",1],["C4",1],["A4",.5],["A4",.5],["A4",.5],["A4",.5],["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",2]],
     bass:["C3","C3","G3","C3","C3","C3","G3","C3","G3","C3","G3","G3","C3","C3","F3","C3"]},
+   // Joy to the World
+   {beat:.32,bar:4,vol:.13,bell:true,
+    mel:[["C5",1],["B4",.75],["A4",.25],["G4",1.5],["F4",.5],["E4",1],["D4",1],["C4",1.5],["G4",.5],["A4",1.5],["A4",.5],["B4",1.5],["B4",.5],["C5",3],
+         ["C5",.5],["C5",.5],["B4",.5],["A4",.5],["G4",.5],["G4",.75],["F4",.25],["E4",.5],["C5",.5],["C5",.5],["B4",.5],["A4",.5],["G4",.5],["G4",.75],["F4",.25],["E4",.5],
+         ["E4",.5],["E4",.5],["E4",.5],["E4",.5],["E4",.25],["F4",.25],["G4",1.5],["F4",.25],["E4",.25],["D4",.5],["D4",.5],["D4",.5],["D4",.25],["E4",.25],["F4",1.5],
+         ["E4",.25],["D4",.25],["C4",.5],["C5",1],["A4",.5],["G4",.75],["F4",.25],["E4",.5],["F4",.5],["E4",1],["D4",1],["C4",2]],
+    bass:["C3","C3","F3","G3","C3","G3","C3","G3","F3","C3"]},
+   // O Tannenbaum (Oh árbol de Navidad)
+   {beat:.42,bar:3,vol:.13,bell:true,
+    mel:[["G3",1],["C4",.75],["C4",.25],["C4",1.5],["D4",.5],["E4",.75],["E4",.25],["E4",1.5],["E4",.5],["D4",.5],["E4",.5],["F4",1],["B3",1],["D4",1],["C4",1],
+         ["G3",1],["C4",.75],["C4",.25],["C4",1.5],["D4",.5],["E4",.75],["E4",.25],["E4",1.5],["E4",.5],["D4",.5],["E4",.5],["F4",1],["B3",1],["D4",1],["C4",2],
+         ["G4",.5],["G4",.5],["E4",.5],["A4",1.5],["G4",.5],["G4",.5],["F4",.5],["F4",1.5],["F4",.5],["F4",.5],["D4",.5],["G4",1.5],["F4",.5],["F4",.5],["E4",.5],["E4",2],
+         ["G3",1],["C4",.75],["C4",.25],["C4",1.5],["D4",.5],["E4",.75],["E4",.25],["E4",1.5],["E4",.5],["D4",.5],["E4",.5],["F4",1],["B3",1],["D4",1],["C4",3]],
+    bass:["C3","C3","C3","G3","C3","C3","C3","G3","C3","F3","G3","C3","C3","C3","C3","G3","C3","C3"]},
    // We Wish You a Merry Christmas
    {beat:.36,bar:3,vol:.13,bell:true,
     mel:[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",2],
@@ -904,12 +919,13 @@ const PROPS={
     const tiers=[[1.1,1.1,.95,"#1d6b45"],[.9,1,1.55,"#22804f"],[.68,.9,2.1,"#279259"],[.45,.75,2.6,"#2ea062"]];
     tiers.forEach(([r,h,y,c])=>g.add(P(cone(r,h,mat(c,{roughness:.9}),null,28),0,y,0)));
     const lights=[],cols=["#ffd36b","#ff7a7a","#8fd8ff","#ffe9b5","#ffb3e6","#a6f0a6"];
+    for(let k=0;k<120;k++){const u=k/120,y=.55+u*2.25,rr=(1-(y-.5)/2.6)*1.03+.06,a=u*Math.PI*2*6.5,c=cols[k%6];const m=new TH.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:2.2});const b=P(new TH.Mesh(geo("bulb2",()=>new TH.SphereGeometry(.026,8,6)),m),Math.cos(a)*rr,y,Math.sin(a)*rr);g.add(b);lights.push({b,h:{material:{color:new TH.Color(),opacity:0}},ph:R(0,6)});}
     for(let i=0;i<46;i++){const y=R(.6,2.8),rr=(1-(y-.5)/2.6)*1.0+.05,a=R(0,Math.PI*2),c=cols[i%6];const m=new TH.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.8});const b=P(new TH.Mesh(geo("bulb",()=>new TH.SphereGeometry(.035,10,8)),m),Math.cos(a)*rr,y,Math.sin(a)*rr);g.add(b);const h=halo(c,.22,.55);h.position.copy(b.position);g.add(h);lights.push({b,h,ph:R(0,6)});}
     for(let i=0;i<16;i++){const y=R(.7,2.6),rr=(1-(y-.5)/2.6)*.95+.08,a=R(0,Math.PI*2);g.add(P(sph(.07,mat(["#c8323f","#f2c35b","#e8e8f0","#2f6fb0"][i%4],{metalness:.6,roughness:.25})),Math.cos(a)*rr,y,Math.sin(a)*rr));}
     const sh=new TH.Shape();for(let i=0;i<10;i++){const r=i%2?.08:.19,a=i/10*Math.PI*2+Math.PI/2;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
     const star=new TH.Mesh(new TH.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelSize:.015,bevelThickness:.015,bevelSegments:2}),emi("#ffd84d",1.4));star.position.set(0,3.0,-.03);g.add(star);const sh2=halo("#fff2b0",1.1,.9);sh2.position.set(0,3.02,0);g.add(sh2);
     g.scale.setScalar(s);g.userData={lights,star,cols,setColors(sh){lights.forEach((l,i)=>{const c=cols[(i+sh)%6];l.b.material.color.set(c);l.b.material.emissive.set(c);l.h.material.color.set(c);});}};
-    g.userData.tick=(t)=>{lights.forEach(l=>{const v=.55+.45*Math.sin(t*2+l.ph);l.b.material.emissiveIntensity=1+v;l.h.material.opacity=.25+.45*v;});star.rotation.y=Math.sin(t*.6)*.3;};return g;},
+    g.userData.tick=(t)=>{lights.forEach(l=>{const v=.55+.45*Math.sin(t*2+l.ph);l.b.material.emissiveIntensity=1+v;l.h.material.opacity=.25+.45*v;});const sp=g.userData.spinT?Math.min(1,(performance.now()-g.userData.spinT)/900):1;star.rotation.y=Math.sin(t*.6)*.3+(sp<1?sp*Math.PI*4:0);star.scale.setScalar(sp<1?1+Math.sin(sp*Math.PI)*.5:1);};return g;},
   gift(c,r="#f2c35b",w=.36,h=.3){const g=new TH.Group();const m=mat(c,{roughness:.6});g.add(P(box(w,h,w,m),0,h/2,0));g.add(P(box(w+.005,h,.06,r),0,h/2,0),P(box(.06,h,w+.005,r),0,h/2,0));
     const lid=new TH.Group();lid.position.set(0,h,-w/2);const l=P(box(w+.04,.07,w+.04,mat(c,{roughness:.55})),0,.035,w/2);lid.add(l,P(box(w+.045,.071,.06,r),0,.035,w/2),P(box(.06,.071,w+.045,r),0,.035,w/2));
     [-1,1].forEach(s=>{const bw=tor(.06,.018,mat(r));bw.rotation.y=s*.7;P(bw,s*.04,.1,w/2);lid.add(bw);});g.add(lid);g.userData.lid=lid;return g;},
@@ -1069,7 +1085,7 @@ function createStage(container,build,opts={}){
   const capbox=document.createElement("div");capbox.className="capbox";const capt=document.createElement("div");capt.className="capt";capbox.appendChild(capt);
   const fadeov=document.createElement("div");fadeov.className="fadeov";const flashov=document.createElement("div");flashov.className="flashov";
   if(!opts.noCaps)container.append(capbox);container.append(fadeov,flashov);
-  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.gain.value=.9;bus.connect(sfxOut());}catch(e){}}
+  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.gain.value=1.7;bus.connect(sfxOut());}catch(e){}}
   let scene,camera,S,clock,t,events,ticks,camKeys,people,raf=0,alive=true,running=true;
   function setup(){
     scene=new TH.Scene();camera=new TH.PerspectiveCamera(opts.fov||34,1,.1,400);t=0;events=[];ticks=[];camKeys=null;people=[];capt.classList.remove("on");fadeov.classList.remove("on");
@@ -1096,6 +1112,7 @@ function createStage(container,build,opts={}){
       light(c,i,x,y,z,d=10){const l=new TH.PointLight(c,i,d,2);l.position.set(x,y,z);scene.add(l);return l;}};
     build(S);
     (AMB[opts.scene]||[]).forEach(([tt,n,...ar])=>S.sfx(tt,n,...ar));
+    if(typeof EXTRAS!=="undefined"&&EXTRAS[opts.scene])try{addExtras(S,EXTRAS[opts.scene]);}catch(err){}
     (PHR[opts.scene]||[]).forEach(([tt,id,txt])=>S.at(tt,()=>{const c=people.filter(q=>q.f&&q.f.id===id);const p=c.find(q=>{const v=q.headTop().project(camera);return v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;})||c[0];if(p)say3(p,txt);}));
     events.sort((a,b)=>a.time-b.time);
     if(!camKeys)camKeys=[[0,[0,2.2,9],[0,1.2,0]]];
@@ -1141,6 +1158,13 @@ const AMB={llegada:[[7.2,"crowd",12],[10.8,"applause",3]],arbol:[[0,"wind",9]],c
   sixflags:[[0,"crowd",10],[1.4,"scream"],[4.6,"scream"]],cataplum:[[0,"crowd",9],[1.2,"scream"],[4,"scream"]],luchas:[[6.4,"crowd",6],[0,"crowd",6]],concierto:[[0,"crowd",10],[5.5,"applause",3]],posada:[[0,"crowd",9]],verbena:[[0,"crowd",10]],plaza:[[0,"crowd",10]],alumbrado:[[0,"crowd",9]],villa:[[0,"crowd",9]],
   tacos:[[0,"crowd",10]],mercado:[[0,"crowd",8]],compras:[[0,"crowd",8]],fin:[[0,"crowd",8],[3.4,"applause",3]],caballos:[[0,"crowd",10]],xochimilco:[[.5,"crowd",7]],patinaje:[[0,"crowd",10]],karts:[[0,"crowd",8]],boliche:[[0,"crowd",8],[3.2,"applause",2.5]],
   nochebuena:[[0,"fire",12]],navidad:[[0,"fire",9]],bienvenida:[[9.4,"fire",9]],correr:[[0,"wind",9]],entrenar:[[0,"wind",9]],bici:[[0,"wind",9]],ballet:[[7.2,"applause",3]],mariachi:[[6.4,"applause",3]],voladores:[[0,"crowd",9],[7,"applause",3]],laser:[[0,"crowd",8]],escape:[[7,"applause",2]],teotihuacan:[[0,"wind",10]],guadalupe:[[0,"crowd",8]]};
+/* gente de fondo que camina, para que los lugares se sientan vivos */
+const EXTRAS={tacos:{n:8,z:[-5,-3.6],x:9},castillo:{n:8,z:[-6,-3.5],x:9},teotihuacan:{n:8,z:[-7,-4],x:10},verbena:{n:12,z:[-6,-3],x:9},sixflags:{n:10,z:[-6,-3.5],x:10},caballos:{n:8,z:[-5,-3.5],x:9},luchas:{n:6,z:[-6,-4],x:8},posada:{n:6,z:[-5,-3.5],x:8},
+  mercado:{n:10,z:[-5,-3],x:9,R:"bag"},compras:{n:10,z:[-5,-3],x:9,R:"bag"},churros:{n:6,z:[-5,-3.5],x:8},xochimilco:{n:6,z:[-7,-5],x:9},correr:{n:6,z:[-6,-3.5],x:10,act:"jog"},torre:{n:4,z:[-5,-4],x:7},mariachi:{n:8,z:[-6,-3.5],x:9},fin:{n:10,z:[-6,-3.5],x:9}};
+function addExtras(S,o){const cols=["#6a6f88","#8a4a3a","#3a6a5a","#c98a2b","#4a4a6a","#a03a5a","#2f5d50","#5a4a3a","#7a8aa8","#3a3f55","#8a6a4a","#4a6a8a"];
+  for(let i=0;i<o.n;i++){const f={id:"",coat:cols[i%12],scarf:cols[(i+5)%12],skin:["#e2b285","#c99566","#a8754e","#d9a777"][i%4],hair:["#1a1410","#5a3420","#2a221d","#c9a05a"][i%4],hairStyle:i%3?"short":"long",pants:["#2a2c38","#3d6da8","#4a3a32"][i%3],h:.88+Math.random()*.14};
+    const z=lerp(o.z[0],o.z[1],Math.random()),x0=(Math.random()*2-1)*o.x,sp=(.35+Math.random()*.45)*(i%2?1:-1),W=o.x*2+4;const opt={act:o.act||"walk"};if(o.R&&i%2)opt.R=o.R;
+    const p=S.person(f,x0,z,opt);p.root.rotation.y=sp>0?Math.PI/2:-Math.PI/2;S.tick(t=>{p.root.position.x=(((x0+o.x+2)+t*sp)%W+W)%W-o.x-2;});}}
 const CAPS={
  llegada:[E("Amanece en la Terminal 2","Dawn at Terminal 2","L’aube au Terminal 2"),E("6:00 · Coco aterriza desde Londres","6:00 · Coco lands from London","6h00 · Coco atterrit de Londres"),E("8:00 · llega Piyos desde Mérida","8:00 · Piyos arrives from Mérida","8h00 · Piyos arrive de Mérida"),E("¡Ya estamos todos!","Everyone’s here!","Tout le monde est là !")],
  arbol:[E("Rumbo a Amecameca, entre volcanes","Off to Amecameca, between volcanoes","Vers Amecameca, entre les volcans"),E("Escogemos nuestro árbol","Choosing our tree","On choisit notre sapin"),E("¡Timber! Ya tenemos árbol","Timber! We’ve got our tree","Timber ! On a notre sapin"),E("Comida: conejo en Amecameca","Lunch: rabbit in Amecameca","Déjeuner : lapin à Amecameca"),E("¡Buen provecho!","Buen provecho!","Bon appétit !"),E("Monse nos enseña su hospital","Monse shows us her hospital","Monse nous montre son hôpital")],
@@ -1650,7 +1674,7 @@ const SCENES = {
  sala(S){room(S,{wall:"#6e2a32",windowX:-4.2});const tree=S.add(PROPS.tree(1.05),0,0,-2.7);tree.userData.tap="tree";
   const fp=S.add(PROPS.fireplace(),4.5,0,-3.65);fp.userData.tap="fire";S.add(PROPS.olla(),6.2,.75,-2.5);S.add(box(1,.75,.6,"#5a3a26"),6.2,.375,-2.5);
   const rug=new TH.Mesh(new TH.CircleGeometry(3,40),mat("#8e1d2b",{roughness:1}));rug.rotation.x=-Math.PI/2;rug.scale.set(1.5,1,1);rug.position.set(0,.01,-1);rug.receiveShadow=true;S.scene.add(rug);
-  const gifts=[["#c8323f",-.9],["#2f5d50",-.4],["#34568b",.5],["#7b5ea7",1]].map(([c,x])=>{const g=S.add(PROPS.gift(c),x,0,-1.6,R(-.4,.4));g.userData.tap="gift";return g;});
+  const gifts=[["#c8323f",-1.05,-1.3],["#2f5d50",-.5,-1.0],["#f2c35b",0,-.9],["#34568b",.5,-1.0],["#7b5ea7",1.05,-1.3],["#e86fb0",-.15,-1.75]].map(([c,x,z])=>{const g=S.add(PROPS.gift(c),x,0,z,R(-.4,.4));g.scale.setScalar(1.2);g.userData.tap="gift";return g;});
   const wreath=tor(.35,.09,mat("#2f6b45",{roughness:.9}));S.add(wreath,4.5,2.6,-3.9);
   const left=[["papa",-4.6],["mama",-3.7],["yo",-2.8],["hermano",-1.9]],right=[["hermana",1.8],["prima",2.65],["primo",3.55]];
   [...left,...right].forEach(([id,x],i)=>{const p=S.person(id,x,-.3,{act:id==="yo"||id==="prima"?"wave":(id==="mama"||id==="hermana")?"hold":"idle",R:(id==="mama"||id==="hermana")?"mug":null,ry:x<0?.3:-.3});p.root.userData.tap="person";});
@@ -2043,7 +2067,7 @@ function createStage2D(container,name,opts={}){
   const fn=SC2[name]||SC2.generic;const wrap=document.createElement("div");wrap.className="z2wrap";container.prepend(wrap);
   const capbox=document.createElement("div");capbox.className="capbox";const capt=document.createElement("div");capt.className="capt";capbox.appendChild(capt);const fadeov=document.createElement("div");fadeov.className="fadeov";const flashov=document.createElement("div");flashov.className="flashov";
   if(!opts.noCaps)container.append(capbox);container.append(fadeov,flashov);
-  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.connect(sfxOut());}catch(e){}}
+  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.gain.value=1.7;bus.connect(sfxOut());}catch(e){}}
   let svg,L,t,events,ticks,people,camKeys,raf,alive=true,running=true,clock,chapters;
   function mk(){z2Defs();wrap.innerHTML=`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="z2svg"><defs></defs><g class="cam"><g class="L-sky"></g><g class="L-far"></g><g class="L-mid"></g><g class="L-ppl"></g><g class="L-front"></g><g class="L-fore"></g><g class="L-fx"></g></g><rect width="640" height="360" fill="url(#z2vig)" pointer-events="none"/></svg>`;
     svg=wrap.firstChild;L={sky:svg.querySelector(".L-sky"),far:svg.querySelector(".L-far"),mid:svg.querySelector(".L-mid"),ppl:svg.querySelector(".L-ppl"),front:svg.querySelector(".L-front"),fore:svg.querySelector(".L-fore"),fx:svg.querySelector(".L-fx")};}
@@ -2458,7 +2482,7 @@ function startHero(){const wrap=document.getElementById("heroWrap");heroStage=cr
   wrap.addEventListener("pointerdown",e=>{const S=heroStage.S();if(!S)return;const r=wrap.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v,S.camera);
     const hits=ray.intersectObjects(S.scene.children,true);for(const h of hits){let o=h.object;while(o&&!o.userData.tap)o=o.parent;if(!o)continue;const tp=o.userData.tap;
       if(tp==="person"){const p=o.userData.person;p.jump(3.2);bubbleAt(wrap,S,p.headTop(),nextPhrase(p.f.id));chime(660+Math.random()*300);}
-      else if(tp==="tree"){o.userData.setColors(Math.floor(Math.random()*6));confetti(30,e.clientX,e.clientY);chime(784);}
+      else if(tp==="tree"){o.userData.setColors(Math.floor(Math.random()*6));confetti(40,e.clientX,e.clientY);[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>chime(f,.07),i*110));o.userData.spinT=performance.now();bubbleAt(wrap,S,o.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,3.4,0)),["¡Feliz Navidad! 🎄","¡Qué lucecitas! ✨","¡Bienvenidos a casa! 🏠"][Math.floor(Math.random()*3)]);}
       else if(tp==="gift"){bubbleAt(wrap,S,o.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,.5,0)),nextGift());const lid=o.userData.lid;const t0=performance.now();(function an(){const u=(performance.now()-t0)/1400;lid.rotation.x=-Math.sin(Math.min(1,u)*Math.PI)*1.7;if(u<1)requestAnimationFrame(an);})();confetti(36,e.clientX,e.clientY);chime(880);}
       else if(tp==="fire"){sparks(e.clientX,e.clientY);chime(330,.06);}
       break;}});}
@@ -2633,7 +2657,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.6";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.7";},1500);
 
 </script>
 </body>
