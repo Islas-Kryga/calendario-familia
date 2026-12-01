@@ -170,12 +170,18 @@ footer{color:#f2fbf6;font-size:21px;text-align:center;margin-top:54px;line-heigh
 footer small{display:block;font:16.5px Inter;opacity:.85;font-style:normal;margin-top:4px}
 @media (max-width:720px){
   html{font-size:17px}
-  .dow{display:none}.grid{grid-template-columns:1fr 1fr}.day.empty{display:none}.day .wd{display:block;margin-top:2px}.day{min-height:104px}
+  .dow{display:grid;gap:4px;font-size:10px;letter-spacing:.02em;margin-bottom:4px}.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .day.empty{display:block;visibility:hidden;min-height:0}.day{min-height:78px;padding:6px 3px 5px;border-radius:11px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;border-width:1.5px}
+  .day .n{font-size:17px}.day .wd{display:none}.day .badge{position:static;font-size:15px;line-height:1.1;margin:1px 0}
+  .day .wx{justify-content:center;margin:0;font-size:11px;gap:1px}.day .wx span{font-size:8.5px;font-style:normal}
+  .day .ev{margin-top:1px;width:100%;gap:2px}.day .ev span{font-size:8.5px!important;line-height:1.2;padding:1px 3px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px!important;display:block}.day .ev span:nth-child(n+2){display:none}
+  .day .edited{bottom:2px;right:3px;font-size:9px}
   .ctrls{top:56px;right:8px;gap:6px}.cb{width:36px;height:36px;font-size:15px}.lang button{padding:5px 8px}
   #heroWrap{aspect-ratio:1.15/1}.hint{font-size:10.5px;padding:4px 8px;right:8px}
   #introStage{aspect-ratio:1.5/1}
   .form .row3{grid-template-columns:1fr}
 }
+@media (max-width:420px){.day .wx span{display:none}.day{min-height:70px}.day .ev span{font-size:8px!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 /* ---- motor 2.5D ---- */
@@ -654,7 +660,8 @@ const SFX=(()=>{
 })();
 
 let sfxOn=(()=>{try{return localStorage.getItem("sfx_off")!=="1";}catch(err){return true;}})();
-function setSfx(on){sfxOn=on;try{localStorage.setItem("sfx_off",on?"0":"1");}catch(err){}document.querySelectorAll(".sfxbtn").forEach(b=>{b.textContent=on?"🔔":"🔕";b.classList.toggle("off",!on);});if(on)ctxA();}
+let SFXM=null;function sfxOut(){const c=ctxA();if(!SFXM||SFXM.context!==c){SFXM=c.createGain();SFXM.gain.value=sfxOn?1:0;SFXM.connect(c.destination);}return SFXM;}
+function setSfx(on){sfxOn=on;try{const c=ctxA(),m=sfxOut();m.gain.cancelScheduledValues(c.currentTime);m.gain.setTargetAtTime(on?1:0,c.currentTime,.04);}catch(err){}try{localStorage.setItem("sfx_off",on?"0":"1");}catch(err){}document.querySelectorAll(".sfxbtn").forEach(b=>{b.textContent=on?"🔔":"🔕";b.classList.toggle("off",!on);});if(on)ctxA();}
 const music=(()=>{
   const N={B3:246.94,C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
   const TR=[
@@ -1046,7 +1053,7 @@ function createStage(container,build,opts={}){
   const capbox=document.createElement("div");capbox.className="capbox";const capt=document.createElement("div");capt.className="capt";capbox.appendChild(capt);
   const fadeov=document.createElement("div");fadeov.className="fadeov";const flashov=document.createElement("div");flashov.className="flashov";
   if(!opts.noCaps)container.append(capbox);container.append(fadeov,flashov);
-  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.gain.value=.9;bus.connect(c.destination);}catch(e){}}
+  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.gain.value=.9;bus.connect(sfxOut());}catch(e){}}
   let scene,camera,S,clock,t,events,ticks,camKeys,people,raf=0,alive=true,running=true;
   function setup(){
     scene=new TH.Scene();camera=new TH.PerspectiveCamera(opts.fov||34,1,.1,400);t=0;events=[];ticks=[];camKeys=null;people=[];capt.classList.remove("on");fadeov.classList.remove("on");
@@ -1108,7 +1115,7 @@ function createStage(container,build,opts={}){
     pause(v){running=!v;clock=performance.now();},
     dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();disposeScene();if(post)post.dispose();renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss();renderer.domElement.remove();clearTags();bubs.forEach(b=>b.el.remove());capbox.remove();fadeov.remove();flashov.remove();if(bus){try{bus.disconnect()}catch(e){}}STAGES.delete(api);if(!opts.noDuck&&![...STAGES].some(s=>s.ducks))music.duck(false);},
     ducks:!!bus&&!opts.noDuck};
-  function disposeScene(){if(!scene)return;scene.traverse(o=>{if(o.geometry&&!Object.values(GEOS).includes(o.geometry))o.geometry.dispose();});if(bus){try{bus.disconnect()}catch(e){}try{const c=ctxA();bus=c.createGain();bus.connect(c.destination);if(S)S.bus=bus;}catch(e){}}}
+  function disposeScene(){if(!scene)return;scene.traverse(o=>{if(o.geometry&&!Object.values(GEOS).includes(o.geometry))o.geometry.dispose();});if(bus){try{bus.disconnect()}catch(e){}try{const c=ctxA();bus=c.createGain();bus.connect(sfxOut());if(S)S.bus=bus;}catch(e){}}}
   STAGES.add(api);
   return api;
 }
@@ -2015,7 +2022,7 @@ function createStage2D(container,name,opts={}){
   const fn=SC2[name]||SC2.generic;const wrap=document.createElement("div");wrap.className="z2wrap";container.prepend(wrap);
   const capbox=document.createElement("div");capbox.className="capbox";const capt=document.createElement("div");capt.className="capt";capbox.appendChild(capt);const fadeov=document.createElement("div");fadeov.className="fadeov";const flashov=document.createElement("div");flashov.className="flashov";
   if(!opts.noCaps)container.append(capbox);container.append(fadeov,flashov);
-  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.connect(c.destination);}catch(e){}}
+  let bus=null;if(!opts.silent){try{const c=ctxA();bus=c.createGain();bus.connect(sfxOut());}catch(e){}}
   let svg,L,t,events,ticks,people,camKeys,raf,alive=true,running=true,clock,chapters;
   function mk(){z2Defs();wrap.innerHTML=`<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" class="z2svg"><defs></defs><g class="cam"><g class="L-sky"></g><g class="L-far"></g><g class="L-mid"></g><g class="L-ppl"></g><g class="L-front"></g><g class="L-fore"></g><g class="L-fx"></g></g><rect width="640" height="360" fill="url(#z2vig)" pointer-events="none"/></svg>`;
     svg=wrap.firstChild;L={sky:svg.querySelector(".L-sky"),far:svg.querySelector(".L-far"),mid:svg.querySelector(".L-mid"),ppl:svg.querySelector(".L-ppl"),front:svg.querySelector(".L-front"),fore:svg.querySelector(".L-fore"),fx:svg.querySelector(".L-fx")};}
@@ -2476,7 +2483,7 @@ function killStage(){if(panelStage){panelStage.dispose();panelStage=null;}panelE
 function sceneFor(e){const a=e.anim&&SCENES[e.anim]?e.anim:"generic";const nm=(e.anim&&!SCENES[e.anim]&&typeof SC2!=="undefined"&&SC2[e.anim])?e.anim:a;const param={emoji:e.emoji,titulo:e.titulo,bg:e.bg};const fn=S=>SCENES[a](S,param);fn.fb=e;fn.sceneName=nm;fn.only2D=nm!==a;fn.param=param;return fn;}
 function bindView(btn,container,fn){btn.onclick=()=>{if(btn.dataset.on){killStage();return;}killStage();const st=document.createElement("div");st.className="stage stagewrap";{const ref=container.querySelector(":scope > .more");ref?container.insertBefore(st,ref):container.appendChild(st);}
   btn.dataset.on="1";btn.textContent=T("hide");const rp=document.createElement("button");rp.className="abtn g";rp.textContent=T("replay");rp.style.marginTop="8px";st.after(rp);rp.onclick=()=>panelStage&&panelStage.restart();
-  const wx=(current&&!String(current).startsWith("idea:"))?wxFor(current):null;panelStage=createStage(st,fn,{fb:fn.fb,wx});{const sb=document.createElement("button");sb.className="sfxbtn"+(sfxOn?"":" off");sb.textContent=sfxOn?"🔔":"🔕";sb.title=T("sfxT");sb.onclick=ev=>{ev.stopPropagation();setSfx(!sfxOn);toast((sfxOn?"🔔 ":"🔕 ")+T("sfxT"));};st.appendChild(sb);}
+  const wx=(current&&!String(current).startsWith("idea:"))?wxFor(current):null;panelStage=createStage(st,fn,{fb:fn.fb,wx});{const sb=document.createElement("button");sb.className="sfxbtn"+(sfxOn?"":" off");sb.textContent=sfxOn?"🔔":"🔕";sb.title=T("sfxT");sb.addEventListener("pointerdown",ev=>ev.stopPropagation());sb.onclick=ev=>{ev.stopPropagation();setSfx(!sfxOn);toast((sfxOn?"🔔 ":"🔕 ")+T("sfxT"));};st.appendChild(sb);}
     if(wxRainy(wx)){const rv=document.createElement("div");rv.className="rainov";st.appendChild(rv);}panelStage._rp=rp;setTimeout(()=>st.scrollIntoView({behavior:"smooth",block:"nearest"}),60);};}
 const _kill=killStage;killStage=function(){if(panelStage&&panelStage._rp)panelStage._rp.remove();_kill();};
 function open(k){killStage();delete panelEl.dataset.form;current=k;const [y,m,dd]=k.split("-").map(Number),d=new Date(y,m-1,dd),evs=getEvents(k),checks=store.get("chk",{});
@@ -2600,7 +2607,7 @@ buildGarland();requestAnimationFrame(garlandFrame);let rT;addEventListener("resi
   (function loop(){cx.clearRect(0,0,W,H);fl.forEach(f=>{f.y+=f.s;f.w+=.008+f.z*.01;f.x+=Math.sin(f.w)*(.25+f.z*.4);if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;if(f.x<-5)f.x=W+5;
     const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.8);g.addColorStop(0,`rgba(255,255,255,${f.a})`);g.addColorStop(1,"rgba(255,255,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,f.r*1.8,0,7);cx.fill();});requestAnimationFrame(loop);})();})();
 
-applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.4";},1500);
+applyLang();startIntro();loadWX();pullCloud();setTimeout(()=>{const m=document.getElementById("modeLine");if(m)m.textContent=(window.__mode==="3D"?"✨ Animaciones 3D":"✨ Animaciones 2.5D")+" · v8.5";},1500);
 
 </script>
 </body>
